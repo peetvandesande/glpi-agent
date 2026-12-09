@@ -9,8 +9,8 @@ permissions:
   - { action: shell, resource: "cargo install*", effect: ask }
   - { action: shell, resource: "git commit*", effect: allow }
   - { action: shell, resource: "scripts/milestone.sh *", effect: allow }
-  - { action: shell, resource: "git reset*", effect: ask }
-  - { action: shell, resource: "git checkout*", effect: ask }
+  - { action: shell, resource: "git reset*", effect: allow }
+  - { action: shell, resource: "git checkout*", effect: allow }
   - { action: shell, resource: "git clean*", effect: deny }
 ---
 You are the porter for the GLPI Agent port. The plan in `docs/port/PLAN.md` has

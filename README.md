@@ -65,7 +65,10 @@ stopped and restarted.
   `origin`). `origin` is the fork, and only the branch `rust-port` is pushed – a
   separate history that leaves the Perl branches alone.
 
-This is a guard-rail, not a sandbox: the porter has a normal shell.
+This is a guard-rail, not a sandbox: the porter has a normal shell. The few
+commands it is refused are listed in `AGENTS.md` ("What the shell will
+refuse") and defined at the end of `opencode.jsonc`; opencode rejects a whole
+compound command if any part of it matches, without saying which.
 
 **Always start opencode through `scripts/oc`.** Plain `opencode` starts a
 background service that can resume unfinished sessions on its own and compete

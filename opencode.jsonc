@@ -73,11 +73,46 @@
     { "action": "shell", "resource": "git push * -f*", "effect": "deny" },
     { "action": "shell", "resource": "git push *--delete*", "effect": "deny" },
     { "action": "shell", "resource": "git push *--mirror*", "effect": "deny" },
-    { "action": "shell", "resource": "git remote *", "effect": "deny" },
+    // (reading the remote is fine; changing it is not)
+    { "action": "shell", "resource": "git remote add*", "effect": "deny" },
+    { "action": "shell", "resource": "git remote set-url*", "effect": "deny" },
+    { "action": "shell", "resource": "git remote remove*", "effect": "deny" },
+    { "action": "shell", "resource": "git remote rm*", "effect": "deny" },
+    { "action": "shell", "resource": "git remote rename*", "effect": "deny" },
+    // git clean -x would delete legacy/ and .perl5/, which git ignores
+    { "action": "shell", "resource": "git clean*", "effect": "deny" },
     { "action": "shell", "resource": "sudo *", "effect": "deny" },
-    { "action": "shell", "resource": "rm -rf *", "effect": "deny" },
     { "action": "shell", "resource": "*approve-plan*", "effect": "deny" },
+    // Deleting is allowed, including rm -rf of build output and scratch
+    // directories. Only these targets are protected. A compound command is
+    // rejected as a whole if any part of it matches a deny rule.
+    { "action": "shell", "resource": "rm -rf /Users*", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf /Users/*/mlx/glpi-agent-port/target*", "effect": "allow" },
+    { "action": "shell", "resource": "rm * legacy*", "effect": "deny" },
+    { "action": "shell", "resource": "rm * ./legacy*", "effect": "deny" },
+    { "action": "shell", "resource": "rm */glpi-agent-port/legacy*", "effect": "deny" },
+    { "action": "shell", "resource": "rm * .perl5*", "effect": "deny" },
+    { "action": "shell", "resource": "rm * ./.perl5*", "effect": "deny" },
+    { "action": "shell", "resource": "rm * .git", "effect": "deny" },
+    { "action": "shell", "resource": "rm * .git/*", "effect": "deny" },
+    { "action": "shell", "resource": "rm * ./.git*", "effect": "deny" },
+    { "action": "shell", "resource": "rm * scripts*", "effect": "deny" },
+    { "action": "shell", "resource": "rm * ./scripts*", "effect": "deny" },
+    { "action": "shell", "resource": "rm * .opencode*", "effect": "deny" },
+    { "action": "shell", "resource": "rm * templates*", "effect": "deny" },
+    { "action": "shell", "resource": "rm * docs/port*", "effect": "deny" },
+    { "action": "shell", "resource": "rm * docs", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf /", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf ~*", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf $HOME*", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf .", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf ./", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf ..*", "effect": "deny" },
+    // Installing software and reaching the network need a yes from the human,
+    // except talking to a server the port itself started
     { "action": "shell", "resource": "brew *", "effect": "ask" },
-    { "action": "shell", "resource": "curl *", "effect": "ask" }
+    { "action": "shell", "resource": "curl *", "effect": "ask" },
+    { "action": "shell", "resource": "curl *127.0.0.1*", "effect": "allow" },
+    { "action": "shell", "resource": "curl *localhost*", "effect": "allow" }
   ]
 }

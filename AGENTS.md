@@ -87,6 +87,25 @@ behaviour; port the tests alongside the code and reuse the fixtures in place.
 - Never touch `legacy/`, never edit `scripts/`, `.opencode/` or
   `opencode.jsonc`.
 
+## What the shell will refuse
+
+The shell is open for normal work: builds, tests, pipes, compound commands,
+`rm -rf` of build output and scratch directories. A command is refused
+("Permission denied: shell") only if it, or any part of a compound command,
+is one of these – so if you are refused, find the part below and drop it
+rather than retrying variations:
+
+- `sudo …`
+- `rm` aimed at `legacy/`, `.perl5/`, `.git`, `scripts/`, `.opencode/`,
+  `templates/`, `docs/port` or the workspace itself
+- `git clean …`, `git push --force/--delete/--mirror`, and
+  `git remote add/set-url/remove/rename` (`git remote -v` is fine)
+- `cargo publish`, and anything running `approve-plan`
+
+`brew`, `cargo install` and `curl` to anything but localhost ask the human
+first. Put scratch files under `target/tmp/` (git-ignored) rather than in a
+system temp directory.
+
 ## Commands
 
 | Command | Purpose |
