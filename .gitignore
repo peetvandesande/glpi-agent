@@ -4,4 +4,6 @@
 /.perl5/
 /target/
 /logs/
+# Goldens captured from a live machine identify the host – bless them locally
+/goldens/local-*
 .DS_Store

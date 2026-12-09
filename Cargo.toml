@@ -1,0 +1,44 @@
+# GLPI Agent port workspace – see docs/port/PLAN.md, section 2.
+#
+# Created by WP-01 (workspace skeleton and the equivalence harness).
+# Crates are stubs until their work packages fill them in; the dependency
+# edges below are the ones the plan fixed, so later packages only add code.
+
+[workspace]
+resolver = "2"
+members = [
+    "crates/glpi-collect",
+    "crates/glpi-core",
+    "crates/glpi-deploy",
+    "crates/glpi-esx",
+    "crates/glpi-httpd",
+    "crates/glpi-iec61850",
+    "crates/glpi-inventory",
+    "crates/glpi-protocol",
+    "crates/glpi-remoteinventory",
+    "crates/glpi-snmp",
+    "crates/glpi-test",
+    "crates/glpi-toolbox",
+    "crates/glpi-tools",
+    "crates/glpi-wakeonlan",
+    "crates/glpi-wsman",
+    "crates/glpi-agent",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "GPL-3.0-or-later"
+publish = false
+
+# Shared lints, opted into per crate with `[lints] workspace = true`.
+[workspace.lints.rust]
+missing_docs = "warn"
+# `unsafe` is allowed only at FFI boundaries (WP-27) with a `// SAFETY:` note,
+# so it stays at the default `warn` rather than `forbid`.
+
+[workspace.dependencies]
+glob = "0.3"
+serde_json = "1"
+tempfile = "3"

@@ -1,0 +1,15 @@
+[package]
+name = "glpi-remoteinventory"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+glpi-core = { path = "../glpi-core" }
+glpi-inventory = { path = "../glpi-inventory" }
+glpi-wsman = { path = "../glpi-wsman" }
+
+[lints]
+workspace = true

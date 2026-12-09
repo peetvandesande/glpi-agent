@@ -1,0 +1,18 @@
+[package]
+name = "glpi-iec61850"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+glpi-core = { path = "../glpi-core" }
+glpi-snmp = { path = "../glpi-snmp" }
+
+[lints]
+workspace = true
+
+[features]
+# Vendored libiec61850 C build; enabled on demand, see WP-27.
+iec61850 = []

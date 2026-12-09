@@ -1,0 +1,26 @@
+[package]
+name = "glpi-agent"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+glpi-collect = { path = "../glpi-collect" }
+glpi-core = { path = "../glpi-core" }
+glpi-deploy = { path = "../glpi-deploy" }
+glpi-esx = { path = "../glpi-esx" }
+glpi-httpd = { path = "../glpi-httpd" }
+glpi-iec61850 = { path = "../glpi-iec61850" }
+glpi-inventory = { path = "../glpi-inventory" }
+glpi-protocol = { path = "../glpi-protocol" }
+glpi-remoteinventory = { path = "../glpi-remoteinventory" }
+glpi-snmp = { path = "../glpi-snmp" }
+glpi-toolbox = { path = "../glpi-toolbox" }
+glpi-tools = { path = "../glpi-tools" }
+glpi-wakeonlan = { path = "../glpi-wakeonlan" }
+glpi-wsman = { path = "../glpi-wsman" }
+
+[lints]
+workspace = true
