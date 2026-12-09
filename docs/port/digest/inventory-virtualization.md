@@ -1,0 +1,7 @@
+- Language: Rust – no C++ is justified as everything is process spawning, text/JSON/XML parsing and WMI/registry access which belongs to tools-win32.
+- C++ components: none
+- Key crates: serde_json?, serde?, quick-xml?, sha1?
+- Depends on areas: toolbox, tools-linux, tools-win32, inventory-generic
+- Work packages: shared types and ordering hooks (S); Linux and cross-platform backends (M); Windows backends (L); macOS backend (S); test porting (M)
+- Top risks: WMI/COM access mechanism undecided in tools-win32 blocking HyperV/Wsl/Qemu-Windows design; HyperV DRIVES format pending GLPI 12 inventory_format PR; Qemu CMD-splitting parser fragility with embedded spaces and quoted values
+- Open questions: which Rust crate or cxx/COM FFI mechanism for WMI access is chosen in tools-win32; is the GLPI 12 DRIVES format final and do we keep the PowerShell Get-VHD dependency; do we keep the Qemu Windows WMI Win32_Process path or restrict Qemu to non-Windows

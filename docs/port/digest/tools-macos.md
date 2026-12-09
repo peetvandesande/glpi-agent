@@ -1,0 +1,7 @@
+- Language: Rust – no Apple native API is involved, so no C++-only SDK argument can be made.
+- C++ components: none
+- Key crates: serde_json, quick-xml, time?, chrono?, plist?
+- Depends on areas: toolbox, protocol
+- Work packages: text-mode parser (M); xml/plist mode (M); ioreg parser (M); json mode and date helpers (S); process spawning and param contract (S)
+- Top risks: text-mode parser edge cases (empty-sibling discard, duplicate-key disambiguation, Last Modified special case) must be preserved exactly; non-English macOS produces localized keys if LC_ALL/LANG=C is not set on the child process; plist parsing must match dump_as_hash semantics for the node kinds present in fixtures
+- Open questions: minimum supported macOS version and whether fallback is owed for -json/-xml; plist crate name and maintenance status before inclusion in PLAN.md; malformed-UTF-8 equivalence between Perl Encode::decode default and Rust lossy conversion

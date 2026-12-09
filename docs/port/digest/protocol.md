@@ -1,0 +1,7 @@
+- Language: Rust – no vendor SDK, COM interface, or mature C++ library requires C++; all concerns map to existing Rust crates.
+- C++ components: none
+- Key crates: reqwest, rustls, rustls-platform-verifier?, serde_json, serde, flate2, quick-xml, sha1, sha2, chrono, uuid, rand, getrandom, rustls-pemfile, Tera?
+- Depends on areas: tools-common, tools-win32
+- Work packages: JSON message layer and normalization (L); Inventory document builder (M); XML layer (M); HTTP client and protocol clients (L); Session and HTTPS/CA (S)
+- Top risks: normalization order and rules are observable and must be reproduced exactly; LWP retry semantics (read timeout retry + 12× pending polling) must match; XML sorted-key output is part of the OCS wire format
+- Open questions: ssl-fingerprint hash/encoding semantics must match operator config; rustls-platform-verifier coverage for macOS keychain and Windows SchRoot unverified; nonce/sid PRNG – matching weak rand() vs using a CSPRNG

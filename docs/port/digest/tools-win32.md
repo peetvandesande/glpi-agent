@@ -1,0 +1,7 @@
+- Language: Rust – no Windows API in this area is only practical from C++; all are plain Win32 C-ABI or COM callable from Rust via the windows crate.
+- C++ components: none
+- Key crates: windows, wmi?, winreg, rustls, x509-cert, openssl, rustls-pemfile
+- Depends on areas: core, toolbox, http-server, inventory-win32, remoteinventory
+- Work packages: WMI and OLE worker (L); Registry, process, and command execution (L); Network adapter enumeration (M); KeyStore and certificate management (M); WTS, Users, Bluetooth, TimeZone, Constants (S)
+- Top risks: windows crate feature coverage for wtsapi32/cfgmgr32/psapi/WMI/crypt32 unverified; WMI method invoke with VT_BYREF/VT_ARRAY|VT_VARIANT may not be exposed by thin wrappers; keystore strategy depends on http-server area's rustls/SChannel decision
+- Open questions: windows crate feature coverage and maintenance state; whether to use the wmi crate or drive IWbemServices directly; whether http-server can use rustls + SChannel making most of KeyStore unnecessary

@@ -1,0 +1,7 @@
+- Language: Rust – No C++ component is justified; the only C++ file (customaction.cpp) can be replaced by standard MSI attributes.
+- C++ components: none
+- Key crates: none
+- Depends on areas: none
+- Work packages: Linux self-installer (M); package metadata update (S); Windows MSI pipeline (M); macOS pkg/DMG (M); glpi-injector (S)
+- Top risks: No confirmed maintained Rust crate for MSI authoring; glpi-injector TLS/exit-code behaviour unread and dropping is a compatibility break; macOS munkipkg fork patches unverified
+- Open questions: Windows installer approach (WiX vs Rust MSI crate) undetermined; glpi-injector port/keep/drop decision pending; macOS munkipkg fork pin vs stock pkgbuild/productbuild

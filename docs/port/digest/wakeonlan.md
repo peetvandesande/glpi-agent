@@ -1,0 +1,7 @@
+- Language: Rust – the only C++ candidate (Npcap raw frames on Windows) is not needed to match legacy behaviour since the legacy build does not ship Net::Write::Layer2 on Windows.
+- C++ components: none
+- Key crates: socket2?, libc?, clap
+- Depends on areas: core, protocol, tools-common, tools-linux, tools-win32
+- Work packages: payload-and-udp (S); raw-ethernet-linux (M); cli (S); task-integration (M)
+- Top risks: 0x0842 AF_PACKET socket setup unverified; first-method-only dispatch is a probable legacy bug that must be reproduced exactly; CLI options/addresses crash requires a fix-or-reproduce decision
+- Open questions: confirm the port must reproduce the unconditional last METHODS (UDP fallback dead on daemon path); confirm the CLI should be fixed so --mac actually sends rather than preserving the crash; confirm matching legacy by not supporting raw Ethernet on Windows and macOS (UDP only)

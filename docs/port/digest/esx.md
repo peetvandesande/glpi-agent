@@ -1,0 +1,7 @@
+- Language: Rust – no platform SDK or C++-only library is involved, and the WsMan "Command" machinery is remote (WS-Management), not local process spawning.
+- C++ components: none
+- Key crates: reqwest?, quick-xml?, roxmltree?, base64?, uuid?, flate2?, clap?, serde?, serde_json?
+- Depends on areas: core, protocol, http-server, tools-common, inventory-generic, inventory-virtualization, remoteinventory
+- Work packages: VMware SOAP client (M); Host field mappings (M); WsMan request/response stack (L); ESX task and CLI (M); Test port and fixtures (M)
+- Top risks: WsMan stack scope uncertain — only command-related paths confirmed used by Winrm consumer; Data::Dumper dump format incompatible with Rust and t/apps/esx.t reuses the .dump.gz fixture in place; reqwest danger_accept_invalid_certs(true) unverified for hostname verification
+- Open questions: Which XML crate (roxmltree vs quick-xml), not verified against current crate docs; --dump/--dumpfile format — convert fixture to JSON or keep a one-shot Perl-format reader; which WsMan operations does the Winrm consumer actually use

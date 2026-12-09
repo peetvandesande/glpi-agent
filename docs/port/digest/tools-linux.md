@@ -1,0 +1,7 @@
+- Language: Rust – the survey states "Port target: Rust, both files" and explicitly notes no C++ justification exists for the single ioctl.
+- C++ components: none
+- Key crates: regex, which?, time, libc, nix, chrono
+- Depends on areas: tools-common, inventory-linux, remoteinventory
+- Work packages: DataSource and remote trait (M); Linux device discovery (L); Linux network interfaces (M); Unix.pm functions (L); Test porting (M)
+- Top risks: ethtool_cmd struct layout unverified against real hardware; output contract preservation (VOLUMN misspelling, decimal DISKSIZE, STARTED format); DataSource abstraction must faithfully model the Perl root/file/dump/logger contract
+- Open questions: ethtool_cmd exact field offsets for the Perl pack template L3SC6L2SC2L3; whether getIpDhcp ctime ordering is actually exercised by fixtures or name order

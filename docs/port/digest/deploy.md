@@ -1,0 +1,7 @@
+- Language: Rust – no C++ component is justified because every Windows API used (registry, WTS, disk-free-space) has a maintained Rust binding via the `windows` crate and the rest is pure logic.
+- C++ components: none
+- Key crates: ipnet, sha2, glob, winreg, windows?, reqwest, ureq
+- Depends on areas: http-server, tools-win32, tools-linux, inventory-generic
+- Work packages: datastore and file parts (M); P2P peer discovery and scan (M); job state machine and actions (L); check processor (M); user interaction and WTS (M)
+- Top risks: WTS user messaging is the least testable component and may need degradation; cmd action has many verbatim semantics to preserve (exit codes, output line accounting, env save/restore, platform-specific conventions); UserCheck event format is server-visible protocol and is only partially confirmed from the source
+- Open questions: WorkDir uncompress step — which archive tools are shelled out to and whether extraction is in-place or to a destination; UserCheck `behavior:ask_behavior:event` triple format and full `on_*` key set from the partially truncated event-handling body; WTS scope in v1 — full dialog implementation or degraded log-and-continue behind the same config keys

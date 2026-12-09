@@ -1,0 +1,7 @@
+- Language: Rust – no platform or vendor C++-only API is involved and every capability has a Rust path per the survey's assessment
+- C++ components: none
+- Key crates: russh?, libssh2?, reqwest, flate2, tokio
+- Depends on areas: core, inventory-generic, esx, snmp-core, tools-common, tools-linux, tools-win32
+- Work packages: task orchestration and worker pool (M); remote base class and store (S); SSH remote implementation (L); WinRM remote implementation (L); glpi-remote CLI (M)
+- Top risks: replacing the process-global $remote with an explicit trait object is the single biggest structural change and must be coordinated across the inventory area; SSH crate maturity and SFTP error fidelity unverified offline; WsMan port is shared with the esx area creating cross-area coordination dependency
+- Open questions: supported() method called by glpi-remote but not found in Remote.pm – blocks CLI de-duplication porting; SSH crate choice (russh vs libssh2 bindings) for private-key coverage and SSH_FX_* error fidelity; perl mode (remote Net::CUPS printer collection) – keep as compatibility contract or drop as legacy bridge

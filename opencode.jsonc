@@ -1,0 +1,83 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Local model only. Nothing in this workspace is sent to a hosted provider.
+  "enabled_providers": ["mlx"],
+  "model": "mlx/qwen3.8-27b",
+  "share": "disabled",
+  "update": "notify",
+
+  "providers": {
+    "mlx": {
+      "name": "MLX (local)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        // scripts/start-model.sh serves this endpoint
+        "baseURL": "http://127.0.0.1:8090/v1",
+        // A cold 50k-token prefill on a dense 27B model takes minutes
+        "timeout": false,
+        "headerTimeout": 1800000,
+        "chunkTimeout": 1800000
+      },
+      "compatibility": {
+        "reasoningField": "reasoning",
+        "maxTokensField": "max_tokens"
+      },
+      "models": {
+        "qwen3.8-27b": {
+          // Must equal the --model value mlx_lm.server was started with,
+          // otherwise the server tries to load a second model.
+          "modelID": "lmstudio-community/Qwen3.8-27B-MLX-6bit",
+          "name": "Qwen3.8 27B 6-bit (local)",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+          // Native window is 262k; this is what fits beside 21 GB of weights
+          // in 48 GB. See README "Context window" before raising it.
+          "limit": { "context": 65536, "output": 16384 }
+        }
+      }
+    }
+  },
+
+  // prune stays off: rewriting old tool outputs changes the start of the prompt,
+  // which throws away the server's prompt cache and costs a full re-read
+  // (about a minute per 25k tokens) on every turn.
+  "compaction": { "auto": true, "prune": false, "buffer": "15%" },
+
+  "default_agent": "planner",
+
+  "agents": {
+    // The stock agents are replaced by planner (always) and porter (only once
+    // the plan is approved – scripts/approve-plan.sh installs it).
+    "build": { "disabled": true },
+    "plan": { "disabled": true },
+    "title": { "model": "mlx/qwen3.8-27b" },
+    "summary": { "model": "mlx/qwen3.8-27b" },
+    "compaction": { "model": "mlx/qwen3.8-27b" }
+  },
+
+  // Workspace-wide rules; later rules win. Agents add their own on top.
+  "permissions": [
+    { "action": "webfetch", "resource": "*", "effect": "deny" },
+    { "action": "websearch", "resource": "*", "effect": "deny" },
+    { "action": "external_directory", "resource": "*", "effect": "deny" },
+    // The Perl fork is the reference implementation: read it, never change it
+    { "action": "edit", "resource": "legacy/*", "effect": "deny" },
+    // The gate and the harness itself are not the model's to edit
+    { "action": "edit", "resource": "docs/port/APPROVED", "effect": "deny" },
+    { "action": "edit", "resource": ".opencode/*", "effect": "deny" },
+    { "action": "edit", "resource": "opencode.jsonc", "effect": "deny" },
+    { "action": "edit", "resource": "scripts/*", "effect": "deny" },
+    { "action": "edit", "resource": "templates/*", "effect": "deny" },
+    // Pushing is allowed (scripts/milestone.sh does it); rewriting the remote is not
+    { "action": "shell", "resource": "git push *--force*", "effect": "deny" },
+    { "action": "shell", "resource": "git push * -f*", "effect": "deny" },
+    { "action": "shell", "resource": "git push *--delete*", "effect": "deny" },
+    { "action": "shell", "resource": "git push *--mirror*", "effect": "deny" },
+    { "action": "shell", "resource": "git remote *", "effect": "deny" },
+    { "action": "shell", "resource": "sudo *", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf *", "effect": "deny" },
+    { "action": "shell", "resource": "*approve-plan*", "effect": "deny" },
+    { "action": "shell", "resource": "brew *", "effect": "ask" },
+    { "action": "shell", "resource": "curl *", "effect": "ask" }
+  ]
+}

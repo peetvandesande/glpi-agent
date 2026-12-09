@@ -1,0 +1,7 @@
+- Language: Rust – no data source requires a C/C++-only API as everything is a CLI, plist, XML, JSON, or SQLite file
+- C++ components: none
+- Key crates: quick-xml?, xml-rs?, serde_json?, json?, regex?, chrono?, plist?
+- Depends on areas: tools-macos, inventory-generic, tools-common
+- Work packages: hardware-and-system-modules (M); network-and-storage-modules (L); antivirus-vendor-modules (M); license-and-firewall (S)
+- Top risks: system_profiler output parsing in three formats (XML/JSON/text) is the core dependency; sudo launchctl procinfo privilege may not be available in the Rust port; pre-existing bugs (Printers ref-guard, hardcoded XTS_AES_128) must be replicated as a compatibility contract
+- Open questions: ESET vendor binary paths and exact upd/lic invocation flags not re-verified; whether the Perl XML path for plists parses natively or shells out; sudo launchctl procinfo documented deployment expectation (sudoers entry)

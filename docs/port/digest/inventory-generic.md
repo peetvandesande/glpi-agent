@@ -1,0 +1,7 @@
+- Language: Rust – every external interaction is a CLI tool, flat file read, socket/SQL round-trip, or WMI handled by the Windows tooling area, so no C++ candidate was found
+- C++ components: none
+- Key crates: glpi-agent-inventory?
+- Depends on areas: core, protocol, tools-common, tools-win32, inventory-linux, inventory-win32, inventory-macos, inventory-virtualization
+- Work packages: Framework and module registry (M); Dmidecode and IPMI families (M); Databases family (L); Screen, EDID, and Vmsystem (M); Remaining generic modules (M)
+- Top risks: byte-compatible SQL/JS quoting and sanitising in the database family; dmidecode single-execution caching must be preserved across seven child modules; EDID parser has no verified Rust crate and must produce byte-compatible MONITORS fields
+- Open questions: which Rust crate or in-house parser to use for EDID; whether a static module registry is sufficient or packagers may add modules at runtime; whether the remote-mode GetParams credential fetch is still exercised in current deployments

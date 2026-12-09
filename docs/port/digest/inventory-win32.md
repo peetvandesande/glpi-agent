@@ -1,0 +1,7 @@
+- Language: Rust – All modules are pure data collection and transformation with no C++ dependencies identified in the area.
+- C++ components: none
+- Key crates: wmi?, windows?, com?, winreg?, regex
+- Depends on areas: tools-win32, inventory-generic, toolbox
+- Work packages: hardware & system modules (M); storage & drives (M); software & licenses (L); network & peripherals (M); users, processes & system config (M)
+- Top risks: WMI crate choice unverified with complex requirements (security monikers, method calls, multi-namespace); testing injection seam for WMI/registry fixtures is the biggest cross-cutting engineering decision; AntiVirus layered vendor-CLI fallbacks with hex-string hacks are brittle and hard to verify
+- Open questions: which WMI crate to use (wmi vs windows/com, maintenance unverified); does the compatibility contract require keeping the untested PORTS section and obsolete LASTLOGGEDUSER key; is the ~8000-char PowerShell script truncation a hard limitation or an artefact

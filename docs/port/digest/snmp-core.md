@@ -1,0 +1,7 @@
+- Language: Rust – libsnmp does not implement the extended USM protocol set (SHA-2, 3DES-EDE, AES-CFB-192/256, Cisco cusm) the deployed agent relies on, so binding it would still require a USM rewrite at an FFI boundary without gaining those protocols.
+- C++ components: none
+- Key crates: md5, sha2, hmac, aes, des, cbc, ipnet?, mio?, tokio?, quick-xml?, snmp-async?
+- Depends on areas: snmp-mibsupport, esx, remoteinventory, iec61850
+- Work packages: SNMP codec + USM + session (L); Device model + Hardware + vendor hooks (L); Tools canonicalisers + IP math (M); NetDiscovery task (L); NetInventory task (M)
+- Top risks: USM extended protocol set (SHA-2, 3DES-EDE, AES-CFB-192/256, Cisco cusm) has no existing Rust crate and must be implemented from scratch; value canonicalisation and mock walk-file replay must be byte-exact with existing Perl behaviour; NetBIOS has no known Rust equivalent and ICMP approach is unresolved across three OSes
+- Open questions: whether a maintained pure-Rust SNMP message codec exists with adequate v3 coverage; which non-protocol behaviours in the vendored USM fork differ from stock RFC 3414; whether NetBIOS node_status is kept or dropped with a documented gap in NETBIOSNAME/WORKGROUP/USERSESSION fields

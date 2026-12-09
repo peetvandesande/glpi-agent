@@ -1,0 +1,7 @@
+- Language: Rust – SNMP MIB parsing is pure data manipulation with no vendor-only C++ SDK or platform API involved
+- C++ components: none
+- Key crates: serde_yaml?, serde_yaml_ng?
+- Depends on areas: snmp-core
+- Work packages: shared trait and dispatch table (S); tested vendors port (M); large untested modules port (L); remaining small modules port (M)
+- Top risks: broad thin surface with limited test coverage across 84 modules; LinuxAppliance.pm overlaps with native OS inventory; exact Perl-side dispatch and data-flow conventions unconfirmed
+- Open questions: common interface and dispatch mechanism unconfirmed; which YAML crate (serde_yaml vs serde_yaml_ng) is the maintained choice; does LinuxAppliance.pm interact with native Linux inventory and should it be dropped

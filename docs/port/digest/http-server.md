@@ -1,0 +1,7 @@
+- Language: Rust – No C++ is indicated anywhere in this area; every platform capability used (listening sockets, TLS, compression, hashing) has a credible Rust path.
+- C++ components: none
+- Key crates: rand, crossbeam, ipnet?, rustls?, openssl?, flate2?, sha2?, base64?, url?, uri?, mio?
+- Depends on areas: core, protocol, tools-common
+- Work packages: Core HTTP server, routing, and trust model (M); Plugin framework (S); Proxy plugin (L); Inventory and SSL plugins (M); Port tests (M)
+- Top risks: Hand-rolled HTTP/1.1 layer must preserve non-standard behaviours (pre-TLS 403/429, custom keep-alive on 200/204/401 only, bare status lines with error text as reason phrase); Proxy fork-parent state machine with PROXYREQ protocol strings must remain compatible with existing test regexes; Templates embed Perl logic and byte-compatible HTML output is a compatibility contract
+- Open questions: Whether to render templates with a Rust engine (tera/askama) or reimplement page generation in Rust for byte-compatible output; Crate availability and maintenance status unverified offline (ipnet, rustls vs openssl, flate2, sha2, base64, url/uri, mio); Whether the Rust port keeps the legacy "one accept per tick" pacing or drains the backlog

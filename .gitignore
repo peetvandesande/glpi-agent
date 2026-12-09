@@ -1,0 +1,7 @@
+# The Perl fork is its own repository
+/legacy/
+# Workspace-local CPAN modules and build output
+/.perl5/
+/target/
+/logs/
+.DS_Store

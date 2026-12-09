@@ -1,0 +1,7 @@
+- Language: Rust + C++ – The Windows service SCM APIs have no obvious Rust equivalent and C++ is a candidate if a named Rust path is ruled out.
+- C++ components: Windows service SCM (Win32::Daemon / raw Win32 SCM APIs)
+- Key crates: bincode?, serde?
+- Depends on areas: protocol, http-server, tools-common, tools-win32, remoteinventory, wakeonlan, inventory-generic
+- Work packages: Agent core and config (L); Storage and logging (M); Target scheduling and events (M); Daemon and concurrency (L); CLI entry points (M)
+- Top risks: Unifying Unix fork+IPC and Windows thread+service into a single concurrency model; Storable .dump file compatibility without migration; Windows SCM state machine (pause/continue, self-restart)
+- Open questions: Persistence format for Storable .dump files; Windows service API (raw FFI vs library vs C++); Process rename ($0) has no portable Rust equivalent

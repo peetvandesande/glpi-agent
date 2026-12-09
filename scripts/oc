@@ -1,0 +1,29 @@
+#!/bin/bash
+# Start opencode for this workspace with the porting toolchain on PATH.
+#   scripts/oc                    interactive (planner by default; Tab switches agent)
+#   scripts/oc run "/survey core" one-shot, non-interactive
+# --standalone gives opencode a private server that inherits this environment,
+# so its shell tool finds cargo, cmake and the workspace Perl libraries.
+set -euo pipefail
+. "$(dirname "$0")/env.sh"
+cd "$PORT_ROOT"
+
+if ! curl -s --max-time 3 "$PORT_MODEL_URL/models" >/dev/null 2>&1; then
+  echo "Local model is not answering at $PORT_MODEL_URL." >&2
+  echo "Start it in another terminal:  scripts/start-model.sh" >&2
+  exit 1
+fi
+
+if [[ -f docs/port/APPROVED && -f docs/port/PLAN.md ]]; then
+  approved="$(sed -n 's/^plan-sha256: //p' docs/port/APPROVED)"
+  current="$(shasum -a 256 docs/port/PLAN.md | cut -d' ' -f1)"
+  if [[ "$approved" != "$current" ]]; then
+    echo "Warning: PLAN.md has changed since it was approved. Review it and re-run scripts/approve-plan.sh." >&2
+  fi
+fi
+
+if [[ "${1:-}" == "run" ]]; then
+  shift
+  exec opencode run --standalone "$@"
+fi
+exec opencode --standalone "$@"

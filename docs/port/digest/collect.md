@@ -1,0 +1,7 @@
+- Language: Rust – No C++ case arises because the only platform API surface (WMI/registry) is consumed from the tools-win32 area whose binding strategy is decided there, and filesystem, hashing, regex, process spawning and JSON are all mature in Rust.
+- C++ components: none
+- Key crates: serde_json?, sha2?, walkdir?, regex?
+- Depends on areas: core, protocol, tools-win32
+- Work packages: Task orchestration and result submission (M); File collection with filters and regex (M); Registry and WMI collection (S); Osquery execution (S); Answer validation and spec system (S)
+- Top risks: Regex normalizer equivalence – no legacy fixtures exist to verify which regexes compile differently after dropping it; Timeout enforcement on Windows – legacy alarm() behaviour is uncertain and the port will change it; CSRF token rotation and per-result submission protocol – complex wire semantics (_cpt, _count, _sid, csrf_failure) must be exactly reproduced
+- Open questions: Does the legacy agent actually enforce the collect timeout on Windows via alarm() or only through the API worker expiration time; Can _normalized_regex be dropped given the linear-time Rust regex engine, since it changes which regexes compile and no legacy fixtures exist; Where does the server advertisement of the collect plugin version come from in the protocol, since pluginSupport("1.6.9") gates the result shape

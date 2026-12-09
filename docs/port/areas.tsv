@@ -1,0 +1,23 @@
+core	all	9105	lib/GLPI/Agent.pm lib/GLPI/Agent/Config.pm lib/GLPI/Agent/Daemon.pm lib/GLPI/Agent/Daemon lib/GLPI/Agent/Target.pm lib/GLPI/Agent/Target lib/GLPI/Agent/Storage.pm lib/GLPI/Agent/Logger.pm lib/GLPI/Agent/Logger lib/GLPI/Agent/Event.pm lib/GLPI/Agent/Event lib/GLPI/Agent/Task.pm lib/GLPI/Agent/Version.pm lib/setup.pm bin
+protocol	all	4735	lib/GLPI/Agent/Protocol lib/GLPI/Agent/Inventory.pm lib/GLPI/Agent/Inventory lib/GLPI/Agent/XML.pm lib/GLPI/Agent/XML lib/GLPI/Agent/HTTP/Client.pm lib/GLPI/Agent/HTTP/Client lib/GLPI/Agent/HTTP/Protocol lib/GLPI/Agent/HTTP/Session.pm
+http-server	all	3090	lib/GLPI/Agent/HTTP/Server.pm lib/GLPI/Agent/HTTP/Server
+toolbox	all	7294	lib/GLPI/Agent/HTTP/Server/ToolBox.pm lib/GLPI/Agent/HTTP/Server/ToolBox
+tools-common	all	5548	lib/GLPI/Agent/Tools.pm lib/GLPI/Agent/Tools
+tools-linux	linux	1542	lib/GLPI/Agent/Tools/Linux.pm lib/GLPI/Agent/Tools/Unix.pm
+tools-win32	windows	2699	lib/GLPI/Agent/Tools/Win32.pm lib/GLPI/Agent/Tools/Win32
+tools-macos	macos	475	lib/GLPI/Agent/Tools/MacOS.pm
+inventory-generic	all	9370	lib/GLPI/Agent/Task/Inventory.pm lib/GLPI/Agent/Task/Inventory/Generic lib/GLPI/Agent/Task/Inventory/Generic.pm lib/GLPI/Agent/Task/Inventory/Module.pm lib/GLPI/Agent/Task/Inventory/Provider.pm lib/GLPI/Agent/Task/Inventory/Version.pm lib/GLPI/Agent/Task/Inventory/AccessLog.pm lib/GLPI/Agent/Task/Inventory/Vmsystem.pm
+inventory-linux	linux	4365	lib/GLPI/Agent/Task/Inventory/Linux lib/GLPI/Agent/Task/Inventory/Linux.pm
+inventory-win32	windows	5105	lib/GLPI/Agent/Task/Inventory/Win32 lib/GLPI/Agent/Task/Inventory/Win32.pm
+inventory-macos	macos	2480	lib/GLPI/Agent/Task/Inventory/MacOS lib/GLPI/Agent/Task/Inventory/MacOS.pm
+inventory-virtualization	all	2674	lib/GLPI/Agent/Task/Inventory/Virtualization lib/GLPI/Agent/Task/Inventory/Virtualization.pm
+deploy	all	3967	lib/GLPI/Agent/Task/Deploy.pm lib/GLPI/Agent/Task/Deploy
+collect	all	967	lib/GLPI/Agent/Task/Collect.pm lib/GLPI/Agent/Task/Collect
+remoteinventory	all	1886	lib/GLPI/Agent/Task/RemoteInventory.pm lib/GLPI/Agent/Task/RemoteInventory
+snmp-core	all	9316	lib/GLPI/Agent/SNMP.pm lib/GLPI/Agent/SNMP/Device.pm lib/GLPI/Agent/SNMP/Device lib/GLPI/Agent/SNMP/Hardware.pm lib/GLPI/Agent/SNMP/Hardware lib/GLPI/Agent/SNMP/Live.pm lib/GLPI/Agent/SNMP/Mock.pm lib/GLPI/Agent/SNMP/Security lib/GLPI/Agent/SNMP/MibSupport.pm lib/GLPI/Agent/SNMP/MibSupportTemplate.pm lib/GLPI/Agent/Task/NetDiscovery.pm lib/GLPI/Agent/Task/NetDiscovery lib/GLPI/Agent/Task/NetInventory.pm lib/GLPI/Agent/Task/NetInventory lib/GLPI/Agent/Tools/SNMP.pm lib/GLPI/Agent/Tools/Network.pm
+snmp-mibsupport	all	9378	lib/GLPI/Agent/SNMP/MibSupport
+esx	all	4600	lib/GLPI/Agent/Task/ESX.pm lib/GLPI/Agent/Task/ESX lib/GLPI/Agent/SOAP
+wakeonlan	all	233	lib/GLPI/Agent/Task/WakeOnLan.pm lib/GLPI/Agent/Task/WakeOnLan
+iec61850	all	434	lib/GLPI/Agent/IEC61850 lib/GLPI/Agent/IEC61850.pm
+packaging	all	10168	contrib debian snap src
+legacy-unix	out-of-scope	5938	lib/GLPI/Agent/Task/Inventory/AIX lib/GLPI/Agent/Task/Inventory/AIX.pm lib/GLPI/Agent/Task/Inventory/HPUX lib/GLPI/Agent/Task/Inventory/HPUX.pm lib/GLPI/Agent/Task/Inventory/Solaris lib/GLPI/Agent/Task/Inventory/Solaris.pm lib/GLPI/Agent/Task/Inventory/BSD lib/GLPI/Agent/Task/Inventory/BSD.pm lib/GLPI/Agent/Tools/AIX.pm lib/GLPI/Agent/Tools/HPUX.pm lib/GLPI/Agent/Tools/Solaris.pm lib/GLPI/Agent/Tools/BSD.pm

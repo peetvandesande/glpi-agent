@@ -1,0 +1,7 @@
+- Language: Rust – No platform API in this area is C++-only and every capability has a Rust equivalent.
+- C++ components: none
+- Key crates: serde_yaml?, serde_yml?, minijinja?, askama?, tar, flate2, bzip2, zip, xz2?, lzma?, ipnet?
+- Depends on areas: http-server, tools-common, packaging, snmp-mibsupport, inventory-generic
+- Work packages: Base plugin and YAML engine (L); Inventory page (L); Results page and archiving (L); CRUD pages (M); Templates and assets (M)
+- Top risks: Cross-area YAML and XML write-back contracts must remain byte-compatible with tasks and mibsupport consumers; unknown exact asset/template file list blocks template strategy; "run now" blocking semantics may need to change, risking behavior divergence
+- Open questions: Exact list of UI assets/templates and their packaging location; whether "run now" may move from synchronous-in-request to the agent's task mechanism; Net::IP accepted notation (CIDR, IPv6) for the ported IP validator

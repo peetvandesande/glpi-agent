@@ -1,0 +1,7 @@
+- Language: Rust – the area is text parsing of /proc, /sys, /etc and CLI output with no platform or vendor C/C++ API, so no C++ FFI boundary is justified.
+- C++ components: none
+- Key crates: regex, serde, serde_json, nix?
+- Depends on areas: tools-common, tools-linux, inventory-generic
+- Work packages: framework and arch dispatch (M); core system facts: OS, Distro, Hardware, Bios, Memory, Uptime, CPU (M); networks (L); storages and drives (L); peripherals and software: LVM, Videos, Inputs, AntiVirus, License (M)
+- Top risks: preserving the root/dump test-injection semantics across all modules (27 fixture-based tests depend on it); unclear arch-scoped sub-module gating mechanism in the framework; ioctl speed probe as a raw syscall with no C++ fallback
+- Open questions: how arch-scoped children (e.g. i386/CPU.pm) are gated to run only under their arch dispatcher; whether vmsystem still needs the PowerPC/Bios Apple copyright heuristic if the PowerPC arch is dropped; Storages/Megaraid.pm and Storages/ServeRaid.pm not re-verified – assume same udev + vendor-CLI + smartctl pattern as Adaptec/Lsilogic

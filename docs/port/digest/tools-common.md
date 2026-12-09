@@ -1,0 +1,7 @@
+- Language: Rust – every CPAN dependency has a Rust equivalent of comparable or better quality, and the only component with a plausible C++ argument (the archive extractor) becomes simpler in Rust.
+- C++ components: none
+- Key crates: flate2, bzip2, xz2, zip, tar, uuid, sha2
+- Depends on areas: tools-linux, tools-win32, tools-macos, inventory-generic, snmp-core, deploy, remoteinventory
+- Work packages: command runner and remote trait (M); canonicalizers and database loaders (M); smart objects and subclass registries (M); archive extractor (M); miscellaneous helpers (S)
+- Top risks: byte-for-byte canonicalizer output compatibility since values flow into inventory JSON; unconfirmed Archive.pm caller API surface (extract_path, files, streaming helpers); runtime glob-based subclass discovery vs static Rust registry divergence
+- Open questions: who sets $remote in production (setter found but no qualified assignment located in legacy/lib); who builds the EDID hash consumed by Screen (Parse::EDID not in this area, producer likely in tools-linux or tools-win32); do any deployments add USB/PartNumber/Screen subclasses at runtime (static registry would not pick them up)
