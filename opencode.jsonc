@@ -50,6 +50,10 @@
     // the plan is approved – scripts/approve-plan.sh installs it).
     "build": { "disabled": true },
     "plan": { "disabled": true },
+    // No subagents: the server runs one request at a time, so a subagent does
+    // not add speed – it only halves it and evicts the main session's cache.
+    "explore": { "disabled": true },
+    "general": { "disabled": true },
     "title": { "model": "mlx/qwen3.8-27b" },
     "summary": { "model": "mlx/qwen3.8-27b" },
     "compaction": { "model": "mlx/qwen3.8-27b" }

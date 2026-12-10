@@ -17,6 +17,7 @@ steps and write findings to files rather than keeping them in your head.
 | `docs/port/PLAN.md` | The plan, including the Rust/C++ decision. |
 | `docs/port/APPROVED` | Written by the human when the plan is approved. You cannot create it. |
 | `docs/port/progress.md` | Work-package status log, kept by the porter. |
+| `docs/port/notes/WP-nn.md` | The porter's working notes for one package: slices done/todo, decisions. |
 | `Cargo.toml`, `crates/`, `cpp/` | The new code. Does not exist until the plan is approved. |
 
 ## The gate: plan first
@@ -72,10 +73,18 @@ behaviour; port the tests alongside the code and reuse the fixtures in place.
 - Read before you write. Use `rg`/`grep` to find things; read files in ranges.
   Do not read whole large files or whole directories into context.
 - Cite Perl sources as `legacy/lib/...:LINE` in surveys, the plan and commits.
+- When porting, write code early and in small slices – one function and its
+  test at a time, checked and committed – and keep `docs/port/notes/WP-nn.md`
+  up to date so nothing has to be worked out twice. Do not use subagents.
 - Verify with the tools, not by inspection: `scripts/check.sh` must pass before
   a work package is called done. Report failures honestly, with the output.
 - To see what the Perl code actually does, run it: `scripts/legacy-agent.sh`
   and `scripts/legacy-test.sh`.
+- Never commit output captured from this machine (a live inventory, process
+  lists, environment dumps): it identifies the host and the branch is public.
+  Name such goldens `goldens/local-*` – that pattern is git-ignored – and make
+  tests that need one skip when it is absent. Goldens built from the fixtures
+  in `legacy/resources` are fine to commit.
 - Keep `unsafe` out of Rust except at the FFI boundary, with a `// SAFETY:` note.
 - Do not add dependencies the plan does not list without recording why in
   `docs/port/progress.md`.
